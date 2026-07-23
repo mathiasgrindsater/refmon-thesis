@@ -19,13 +19,13 @@ import struct
 import subprocess
 import sys
 
-sys.path.insert(0, '/home/mathias/ARM/FVP_RevC_11.30/Base_RevC_AEMvA_pkg/Iris/Python')
+sys.path.insert(0, '<FVP_INSTALL>/Base_RevC_AEMvA_pkg/Iris/Python')
 import iris.debug
 
 PORT = 7100  # FVP picks a port in 7100-7200 — check the FVP startup banner
 CPU = 'component.FVP_Base_RevC_2xAEMvA.cluster0.cpu0'
-CA_BINARY = '/home/mathias/thesis/ca/ta_invoke_bench'
-HAFNIUM_ELF = ('/home/mathias/.shrinkwrap/build/build/ffa-hafnium-optee/'
+CA_BINARY = '<REFMON_REPO>/ca/ta_invoke_bench'
+HAFNIUM_ELF = ('<SHRINKWRAP_BUILD>/build/ffa-hafnium-optee/'
                'hafnium/secure_aem_v8a_fvp_vhe_clang/hafnium.elf')
 SECURE_MEM = 'Physical Memory (Secure)'
 

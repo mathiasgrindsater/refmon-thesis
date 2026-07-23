@@ -66,6 +66,20 @@ python3 <REFMON_REPO>/scripts/gen_optee_manifest.py ...
 Replace `<REFMON_REPO>` with the absolute path to your checkout of this
 repository.
 
+## Local-path adjustments before first use
+
+Several files reference absolute paths that are specific to a local
+environment; substitute them before the corresponding step is run.
+
+| File | Placeholder | Replace with |
+|---|---|---|
+| `shrinkwrap/ffa-hafnium-optee.yaml` | `<REFMON_REPO>` | absolute path to this repository |
+| `iris/read_icount.py` | `<FVP_INSTALL>` | absolute path to the FVP install (parent of `Base_RevC_AEMvA_pkg`) |
+| `iris/read_icount.py` | `<REFMON_REPO>` | same as above |
+| `iris/read_icount.py` | `<SHRINKWRAP_BUILD>` | absolute path to the Shrinkwrap `build` output directory |
+| `ca/build.sh`, `ca/pgtable-attack/build.sh` | `<PATH_TO_AARCH64_CC>` | absolute path to an aarch64 cross-compiler (e.g. from a Buildroot host toolchain) |
+| `ta/pgtable-attack/ta/Makefile` | `<SHRINKWRAP_BUILD>` | as above (may also be overridden per-invocation with `TA_DEV_KIT_DIR=... make`) |
+
 ## Building and running
 
 The stack is built and run with

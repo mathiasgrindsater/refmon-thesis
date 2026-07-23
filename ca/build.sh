@@ -5,7 +5,7 @@
 # tee_client_api.h and libteec, so no -I/-L is needed.
 set -e
 
-CC=/home/mathias/buildroot-2024.02/output/host/bin/aarch64-buildroot-linux-gnu-gcc
+CC=<PATH_TO_AARCH64_CC>  # e.g. <BUILDROOT_HOST>/bin/aarch64-buildroot-linux-gnu-gcc
 DIR=$(dirname "$0")
 
 # -no-pie: fixed load address so the marker symbols sit at stable
