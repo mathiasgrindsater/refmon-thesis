@@ -48,7 +48,7 @@ build time (the L1 base, the per-thread L2, and the kernel L2/L3 pool
 extent). These are extracted from the freshly-built `tee.elf` by
 `scripts/gen_optee_manifest.py`, which writes them into
 `src/arch/aarch64/inc/hf/arch/optee_sections.h` under the Hafnium tree
-(git-ignored there, regenerated per build). Hafnium's `introspection.c`
+(git-ignored there, regenerated per build). Hafnium's `refmon.c`
 `#include`s that header at compile time.
 
 The extraction is wired into the Shrinkwrap base config
