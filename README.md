@@ -80,6 +80,26 @@ environment; substitute them before the corresponding step is run.
 | `ca/build.sh`, `ca/pgtable-attack/build.sh` | `<PATH_TO_AARCH64_CC>` | absolute path to an aarch64 cross-compiler (e.g. from a Buildroot host toolchain) |
 | `ta/pgtable-attack/ta/Makefile` | `<SHRINKWRAP_BUILD>` | as above (may also be overridden per-invocation with `TA_DEV_KIT_DIR=... make`) |
 
+## TF-A source modifications
+
+Two files in the TF-A source tree fetched by Shrinkwrap require small
+manual edits before the first build. These pin the OP-TEE Secure
+Partition to a single vCPU (matching the single-core FVP configuration
+used throughout) and bump the FF-A version declared in the SP manifest
+from v1.1 to v1.2. Apply them once after `shrinkwrap sync`:
+
+```
+cd <SHRINKWRAP_BUILD>/source/ffa-hafnium-optee/tfa
+
+sed -i \
+    -e 's|ffa-version = <0x00010001>|ffa-version = <0x00010002>|' \
+    -e 's|execution-ctx-count = <8>|execution-ctx-count = <1>|' \
+    plat/arm/board/fvp/fdts/optee_sp_manifest.dts
+
+sed -i 's|vcpu_count = <8>|vcpu_count = <1>|' \
+    plat/arm/board/fvp/fdts/fvp_spmc_optee_sp_manifest.dts
+```
+
 ## Building and running
 
 The stack is built and run with
