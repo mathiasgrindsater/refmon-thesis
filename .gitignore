@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# C / TA build artefacts
+*.o
+*.d
+*.cmd
+*.elf
+*.map
+*.dmp
+*.stripped.elf
+*.ta
+*.lds
+
+# Compiled CAs
+/ca/ta_invoke_bench
+/ca/pgtable-attack/pgtable_attack_ca
+
+# Editor / OS
+.DS_Store
+*.swp
+*~

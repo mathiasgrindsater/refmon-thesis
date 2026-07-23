@@ -1,0 +1,51 @@
+# Copyright (c) 2023, Arm Limited.
+# SPDX-License-Identifier: MIT
+
+%YAML 1.2
+---
+description: >-
+  Brings together a software stack to demonstrate Arm FF-A running on FVP.
+  Includes TF-A in secure EL3 running SPMD(Secure Partition Manager
+  Dispatcher), Hafnium as secure Hypervisor at secure EL2 running SPMC
+  (Secure Partition Manager Core) and OPTEE as a secure partition/VM
+  in secure EL1 and Linux in Normal world.
+
+concrete: true
+
+layers:
+  - ns-edk2.yaml
+  - hafnium-base.yaml
+  - optee-base.yaml
+  - arch/v8.5.yaml
+
+build:
+  optee:
+    params:
+      CFG_CORE_SEL2_SPMC: y
+      CFG_CORE_ASYNC_NOTIF: y
+      CFG_CORE_HAFNIUM_INTC: y
+      CFG_ARM_GICV3: n
+      CFG_CORE_WORKAROUND_NSITR_CACHE_PRIME: n
+      CFG_TEE_CORE_NB_CORE: 1
+      CFG_TEE_CORE_LOG_LEVEL: 2
+
+  hafnium:
+    prebuild:
+    - python3 <REFMON_REPO>/scripts/gen_optee_manifest.py ${artifact:OPTEE_ELF} ${param:sourcedir}/../tfa/plat/arm/board/fvp/fdts/optee_sp_manifest.dts ${param:sourcedir}/src/arch/aarch64/inc/hf/arch/optee_sections.h
+
+  tfa:
+    prebuild:
+    - cat <<EOF > ${param:builddir}/sp_layout.json
+    - "{"
+    -   "\"op-tee\" : {"
+    -     "\"image\" : \"${artifact:OPTEE_PAGER_BIN}\","
+    -     "\"pm\" : \"${param:sourcedir}/plat/arm/board/fvp/fdts/optee_sp_manifest.dts\""
+    -   "}"
+    - "}"
+    - EOF
+    params:
+      ARM_SPMC_MANIFEST_DTS: ${param:sourcedir}/plat/arm/board/fvp/fdts/fvp_spmc_optee_sp_manifest.dts
+      SP_LAYOUT_FILE: ${param:builddir}/sp_layout.json
+      BL32: ${artifact:HAFNIUM}
+      SPMD_SPM_AT_SEL2: 1
+      SPD: spmd

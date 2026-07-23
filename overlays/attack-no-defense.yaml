@@ -1,0 +1,25 @@
+build:
+  hafnium:
+    repo:
+      .:
+        remote: git@github.com:mathiasgrindsater/hafnium-introspection.git
+        revision: master
+  optee:
+    repo:
+      .:
+        remote: git@github.com:mathiasgrindsater/optee_os.git
+        revision: vulnerable
+    params:
+      CFG_CORE_RODATA_NOEXEC: y
+      CFG_NUM_THREADS: 1
+      CFG_TEE_CORE_LOG_LEVEL: 3
+      # Match the defended overlay so xtest results can be compared
+      # apples-to-apples. CFG_DYN_CONFIG=n is the OP-TEE allocation
+      # mode the defense's manifest path requires; isolating it here
+      # tells us whether xtest failures are caused by the defense or
+      # by the OP-TEE config change alone.
+      CFG_DYN_CONFIG: n
+run:
+  params:
+    -C cluster0.NUM_CORES: 1
+    -C cluster1.NUM_CORES: 0

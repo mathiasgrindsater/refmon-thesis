@@ -1,0 +1,25 @@
+build:
+  hafnium:
+    repo:
+      .:
+        remote: git@github.com:mathiasgrindsater/hafnium-introspection.git
+        revision: master
+  optee:
+    repo:
+      .:
+        remote: git@github.com:mathiasgrindsater/optee_os.git
+        revision: master
+    params:
+      CFG_CORE_RODATA_NOEXEC: y
+      CFG_TEE_CORE_LOG_LEVEL: 2
+      CFG_NUM_THREADS: 1
+      CFG_NOTIF_TEST_WD: n
+      CFG_DYN_CONFIG: n
+run:
+  params:
+    -C cluster0.NUM_CORES: 1
+    -C cluster1.NUM_CORES: 0
+    -C bp.refcounter.base_frequency: 1000000
+    --iris-server: null
+    --iris-port-range: 7100:7200
+    -R: null
